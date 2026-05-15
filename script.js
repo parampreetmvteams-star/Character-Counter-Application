@@ -69,7 +69,7 @@ sectionInput.addEventListener("input", function(e){
     });
     wordCount.textContent =  formatNumber(filteredWords.length);
     
-    
+
     const sentenceCounts = value.split(".");
     const filteredSentence = sentenceCounts.filter(function(sentence){
         return sentence.trim() !== "";
@@ -87,25 +87,25 @@ sectionInput.addEventListener("input", function(e){
 
 });
 
-excludeSpacesElement.addEventListener("input", (event)=>{
+// excludeSpacesElement.addEventListener("input", (event)=>{
 
-    isExcludeSpaceEnabled = event.target.checked;
+//     isExcludeSpaceEnabled = event.target.checked;
 
-    const excludeSpaces = sectionInput.value.split("");
+//     const excludeSpaces = sectionInput.value.split("");
 
-    if(event.target.checked){
-        const filteredExcludeSpaces = excludeSpaces.filter(function(elem){
-            return elem!=" ";
-        })
-        totalCharacters.textContent =  formatNumber(filteredExcludeSpaces.length);
-    }
-    else{
-        const notfilteredExcludeSpaces = excludeSpaces.filter(function(elem){
-            return elem =" ";
-        })
-        totalCharacters.textContent =  formatNumber(notfilteredExcludeSpaces.length);
-}   
-});
+//     if(event.target.checked){
+//         const filteredExcludeSpaces = excludeSpaces.filter(function(elem){
+//             return elem!=" ";
+//         })
+//         totalCharacters.textContent =  formatNumber(filteredExcludeSpaces.length);
+//     }
+//     else{
+//         const notfilteredExcludeSpaces = excludeSpaces.filter(function(elem){
+//             return elem =" ";
+//         })
+//         totalCharacters.textContent =  formatNumber(notfilteredExcludeSpaces.length);
+// }   
+// });
 
 function formatNumber(value) {
 
