@@ -74,6 +74,7 @@ h1{
     font-weight: 700;
     text-align: center;
     color: var(--text-color);
+    /* line-height: 1; */
 }
 .header-section .logo{
     background-image: var(--logo-image);
@@ -162,8 +163,8 @@ h1{
     font-weight: 400;
 }
 .progressbar-content{
-    display: none;
-    /* display: flex; */
+    /* display: none; */
+    display: flex;
     margin: 2rem;
     align-items: center;
     color: var(--text-color);

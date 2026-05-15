@@ -10,6 +10,7 @@ let errorMsg = document.querySelector(".error-msg");
 let errorInput = document.querySelector(".error-input");
 let readingTimeElement = document.getElementById("reading-time");
 let excludeSpacesElement = document.getElementById("spaces");
+const progressBarContainer = document.querySelector(".progress__bars");
 
 let charLimit = 0;
 const wordPerMint = 25;
@@ -114,25 +115,45 @@ function formatNumber(value) {
     return value;
 }
 
-const letterDensity = {};
 
 function checkLetterDensity(enteredValue){
+    const letterDensity = {};
     const splittedValue = enteredValue.split("");
     
     splittedValue.forEach((value) => {
-        if(letterDensity[value]?.value){
-            letterDensity[value].value++;
+        const upperCaseValue = value.toUpperCase();
+        if(letterDensity[upperCaseValue]){
+            letterDensity[upperCaseValue].count++;
         }else {
-            letterDensity[value] = {
-                value: 1,
-                letter: value
+            letterDensity[upperCaseValue] = {
+                count: 1,
+                letter: upperCaseValue
             };
-
         }
-        
-        
-    })
-    console.log("letterDensity", letterDensity);
+    });
+    
+    const LetterDensityValues = Object.values(letterDensity);
+    const totalCount = LetterDensityValues?.reduce((acc, curr) => {
+        return acc+=curr.count;
+    },0);
+
+    console.log("totalCount", totalCount);
+
+
+    const markup = LetterDensityValues?.map((density) => {
+        const percentIncrease = (density.count / totalCount) * 100;
+        return `
+            <div class="progressbar-content">
+                ${density.letter}
+                <div class="progress-bar">
+                <div class="bar"></div>
+                </div>${density.count}(${percentIncrease.toFixed(2)}%)
+            </div>
+        `;
+    }).join("");
+    console.log("markup", markup);
+
+    progressBarContainer.innerHTML =markup; 
 }
 
 
