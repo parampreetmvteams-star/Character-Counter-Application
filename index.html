@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter Application</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- font cdn link  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@100..1000&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="container">
+        <div class="header-section">
+            <div class="logo">
+                <!-- <img src="images/logo-light-theme.svg" alt=""> -->
+            </div>
+            <button class="toggle-button" id="toggle-button">
+                <svg class="light-toggle-button" width="23px" height="23px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21.9548 12.9564C20.5779 15.3717 17.9791 17.0001 15 17.0001C10.5817 17.0001 7 13.4184 7 9.00008C7 6.02072 8.62867 3.42175 11.0443 2.04492C5.96975 2.52607 2 6.79936 2 11.9998C2 17.5227 6.47715 21.9998 12 21.9998C17.2002 21.9998 21.4733 18.0305 21.9548 12.9564Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+
+                <svg class="dark-toggle-button" width="25px" height="25px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="4" fill="#fff"/>
+                    <path d="M12 5V3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M12 21V19" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M16.9498 7.04996L18.364 5.63574" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M5.63608 18.3644L7.05029 16.9502" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M19 12L21 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M3 12L5 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M16.9498 16.95L18.364 18.3643" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M5.63608 5.63559L7.05029 7.0498" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button >
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Analyze your text <br> in real-time.</h1>
+        <section>
+            <div class="section-input">
+                <textarea id="section-input" placeholder="Start typing here (or paste your text)" required></textarea>
+                <p class="error-msg">Limit reached! Your text exceeds <span id="limit-number"> 0 </span> characters.</p>
+            </div>
+            <div class="section-box">
+                <div class="check-box">
+                    <div class="check-first-box">
+                    <input type="checkbox" id="spaces" required>
+                    <label for="spaces"> Exclude Spaces </label>
+                </div>
+                <div class="check-second-box">
+                    <input type="checkbox" id="set-character" required>
+                    <label for="set-character"> Set Character Limit</label>
+
+                    <input type="number" id="number">
+                </div>
+                </div>
+                <p>Approx. reading time: <span id="reading-time">0</span> minute</p>
+            </div>
+        </section>
+
+        <section class="count-section">
+            <div class="total-character">
+                <h3 id="total-character">00</h3>
+                <p>Total Characters</p>
+            </div>
+
+            <div class="word-count total-character">
+                <h3 id="word-count">00</h3>
+                <p>Word Count</p>
+            </div>
+
+            <div class="sentence-count total-character">
+                <h3 id="sentence-count">00</h3>
+                <p>Sentence Count</p>
+            </div>
+        </section>
+
+        <section>
+
+            <div class="letter-density">
+                <h4>Letter Density</h4>
+                <p>No characters found. Start typing to see letter density.</p>
+            </div>
+
+            <div class="progressbar-content">
+                W
+                <div class="progress-bar">
+                    <div class="bar"></div>
+                </div>5(14.29%)
+            </div>
+            <div class="progressbar-content">
+                W
+                <div class="progress-bar">
+                    <div class="bar"></div>
+                </div>5(14.29%)
+            </div>
+            <div class="progressbar-content">
+                W
+                <div class="progress-bar">
+                    <div class="bar"></div>
+                </div>5(14.29%)
+            </div>
+            <div class="progressbar-content">
+                W
+                <div class="progress-bar">
+                    <div class="bar"></div>
+                </div>5(14.29%)
+            </div>
+        </section>
+
+        <script src="script.js"></script>
+    </main>
+</body>
+</html>
