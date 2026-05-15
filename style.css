@@ -98,6 +98,7 @@ h1{
     border: 1px solid var(--light-color-set-2);
     border-radius: 15px;
     font-size: 1.3rem;
+    color: var(--text-color);
 }
 .section-input textarea:focus{
     outline: 2px solid var(--light-color-set-7);

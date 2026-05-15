@@ -62,7 +62,6 @@ sectionInput.addEventListener("input", function(e){
     }
     
    
-
     const wordsCount = value.split(" ");
     const filteredWords = wordsCount.filter(function(word){
         return word!= "";
@@ -81,7 +80,6 @@ sectionInput.addEventListener("input", function(e){
 
     const readingTime = wordsCount.length/wordPerMint; 
     readingTimeElement.textContent =  Math.ceil(readingTime);
-
 
     checkLetterDensity(value);
 
